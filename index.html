@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="ka">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="საიდან იღებდა საქართველო ელექტროენერგიას 2025 წელს? თებერვლისა და ივნისის შედარება ესკოს მონაცემებით.">
+  <meta name="author" content="ნატა ბუაჩიძე, ელენე ჩიტაშვილი">
+  <title>ზამთარში დენი საიდან მოდის?</title>
+  <link rel="stylesheet" href="styles.css?v=4">
+  <link rel="stylesheet" href="models.css?v=7">
+  <script src="flourish.js" defer></script>
+  <script src="experience.js?v=7" defer></script>
+  <script src="assets/enguri-elevation.js" defer></script>
+  <script src="dam-model.js" defer></script>
+  <script src="terrain.js?v=3" defer></script>
+  <script src="assets/georgia-relief.js" defer></script>
+  <script src="assets/enguri-water.js" defer></script>
+  <script src="assets/enguri-webgl.js?v=7" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#content">შიგთავსზე გადასვლა</a>
+  <main id="content" tabindex="-1">
+    <section class="hero" aria-labelledby="headline">
+      <div class="hero-inner wrap">
+        <div class="hero-copy">
+          <h1 id="headline"><span>ზამთარში დენი</span><em>საიდან მოდის?</em></h1>
+          <div class="hero-intro">
+            <p class="deck">2025 წლის თებერვლიდან ივნისამდე ჰესების გამომუშავება გასამმაგდა.</p>
+            <p class="byline">ნატა ბუაჩიძე და ელენე ჩიტაშვილი</p>
+          </div>
+        </div>
+        <figure class="relief valley-relief" data-scene="valley">
+          <div class="relief-view">
+            <img class="relief-fallback" src="assets/enguri-reservoir.jpg" width="1602" height="1068" alt="მთები და ენგურის წყალსაცავი">
+            <canvas hidden role="img" aria-label="ენგურის ხეობის სამგანზომილებიანი რელიეფი. კონტურებს შორის სიმაღლის სხვაობა 300 მეტრია. ოქროსფერი წერტილი კაშხლის მდებარეობას აღნიშნავს."></canvas>
+            <span class="relief-label" hidden aria-hidden="true">ენგურის კაშხალი</span>
+            <span class="relief-label reservoir-tag" aria-hidden="true">წყალსაცავი</span>
+          </div>
+          <figcaption>ენგურის ხეობა</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="field-intro" aria-labelledby="field-intro-title">
+      <div class="wrap field-intro-inner">
+        <h2 id="field-intro-title">რას გვიმალავს წლიური ჯამი?</h2>
+        <div>
+          <p>2025 წელს საქართველოში გამომუშავებული დენის თითქმის 80% ჰესებზე მოდიოდა. თებერვალში ჰესებმა ყველაზე ნაკლები დენი გამოიმუშავეს, ივნისში კი ყველაზე მეტი.</p>
+          <p>ამ ორი თვის შედარებით ჩანს, საიდან ვიღებდით დენს, როცა ჰესები ნაკლებს გამოიმუშავებდნენ.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="dam-scene" aria-labelledby="dam-title">
+      <div class="wrap dam-inner">
+        <figure class="relief dam-relief" data-scene="dam" hidden>
+          <div class="relief-view">
+            <canvas hidden role="img" aria-label="ენგურის თაღოვანი კაშხლისა და წყალსაცავის სამგანზომილებიანი სქემა"></canvas>
+            <span class="relief-label crest-tag" aria-hidden="true">თხემი · 728 მ</span>
+          </div>
+          <figcaption>კაშხლის სქემა</figcaption>
+        </figure>
+        <div class="dam-copy">
+          <h2 id="dam-title">ენგურის თაღი</h2>
+          <dl class="dam-measures">
+            <div><dt>სიმაღლე</dt><dd>271,5 მ</dd></div>
+            <div><dt>თხემის სიგრძე</dt><dd>728 მ</dd></div>
+          </dl>
+          <figure class="hero-photo" id="dam-photo">
+            <div class="photo-window">
+              <img src="assets/enguri-dam.jpg" width="1440" height="1080" loading="lazy" alt="ენგურის თაღოვანი კაშხალი მდინარის ხეობასა და მთებს შორის">
+            </div>
+            <figcaption>ენგურის კაშხალი, 2025 წლის ივნისი</figcaption>
+          </figure>
+        </div>
+        <figure class="flow-figure" id="water-path" aria-labelledby="flow-title">
+          <figcaption class="flow-heading">
+            <h3 id="flow-title">წყლიდან დენამდე</h3>
+          </figcaption>
+          <div class="flow-viewport" aria-hidden="true">
+            <svg class="flow-fallback" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 225" fill="none">
+              <path d="M13 39h77v52H13" fill="#2d6863" stroke="#9acbc0" stroke-width="2"/>
+              <path d="M13 55h71M13 66h71M13 77h71" stroke="#8fc8c0" opacity=".52"/>
+              <path d="M90 64h73c37 0 48 14 71 29l69 44c22 14 39 20 66 20h38m67 23h64" stroke="#75c5c2" stroke-width="8" stroke-linecap="round"/>
+              <path d="m144 57 10 7-10 7m109 19 10 11-12 2m72 40 11 10-15 1" stroke="#e8efdf" stroke-width="2.2"/>
+              <circle cx="440" cy="157" r="34" fill="#183630" stroke="#b5ccc2" stroke-width="4"/>
+              <path d="m440 131 8 19 13-10-4 16 13 7-16 4 1 16-11-11-14 13 2-18-15-3 12-8-4-16 12 10z" fill="#e8b97f"/>
+              <path d="M440 123V100" stroke="#d4bd9a" stroke-width="6"/>
+              <rect x="409" y="49" width="62" height="52" rx="7" fill="#2b5045" stroke="#c7a679" stroke-width="2"/>
+              <path d="M418 61h43m-43 9h43m-43 9h43m-43 9h43M472 73h104" stroke="#e8b97f" stroke-width="2.3"/>
+              <path d="m570 64 13 9-13 9" stroke="#e8b97f" stroke-width="2.3"/>
+            </svg>
+            <span class="flow-callout" data-flow-label="0"><strong>15,5 კმ</strong> წყალი გვირაბით ტურბინამდე მიდის.</span>
+            <span class="flow-callout" data-flow-label="1">წყალი ტურბინის ფრთებს ატრიალებს.</span>
+            <span class="flow-callout" data-flow-label="2">ტურბინა გენერატორს ამუშავებს. დენი ქსელში გადადის.</span>
+          </div>
+          <p class="flow-summary">წყალი 15,5 კმ სიგრძის გვირაბით ტურბინამდე მიდის და მას ატრიალებს. ტურბინა გენერატორს ამუშავებს, დენი კი ქსელში გადადის.</p>
+          <p class="flow-scale">სქემა მასშტაბში არ არის.</p>
+        </figure>
+      </div>
+    </section>
+
+    <section class="grid-story" aria-labelledby="grid-title">
+      <div class="wrap">
+        <div class="chapter-copy"><h2 id="grid-title">ჰესიდან ქალაქამდე</h2><p>ჰესიდან დენი ქალაქამდე გადამცემი ხაზებით მიდის. შენობებს დენს ადგილობრივი ქსელი აწვდის.</p></div>
+        <figure class="grid-figure">
+          <div class="grid-viewport" aria-hidden="true"><div class="grid-fallback"><span>ჰესი</span><span>გადამცემი ხაზი</span><span>ქალაქი</span></div></div>
+          <figcaption>ელექტროენერგიის გადაცემის სქემა</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="season" id="months" aria-labelledby="season-title">
+      <div class="wrap season-inner">
+        <div class="season-intro">
+          <h2 id="season-title">ერთი ქვეყანა, ორი სეზონი</h2>
+          <p>ჰესების წილი ადგილობრივი გამომუშავებისა და იმპორტის ჯამში</p>
+        </div>
+        <div class="season-results">
+          <div class="season-row" style="--month-share: 0.354">
+            <p><span>თებერვალი</span><b>35,4%</b></p>
+            <span class="season-track" aria-hidden="true"><span></span></span>
+            <small>ჰესებმა 442,2 მლნ კვტსთ გამოიმუშავეს</small>
+          </div>
+          <div class="season-row" style="--month-share: 0.988">
+            <p><span>ივნისი</span><b>98,8%</b></p>
+            <span class="season-track" aria-hidden="true"><span></span></span>
+            <small>ჰესებმა 1 327,5 მლნ კვტსთ გამოიმუშავეს</small>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="comparison" id="mix" aria-labelledby="comparison-title">
+      <div class="wrap comparison-grid">
+        <figure class="reservoir-photo">
+          <img src="assets/enguri-reservoir.jpg" width="1602" height="1068" loading="lazy" alt="ენგურის წყალსაცავი, რომლის ნაპირებსაც ტყიანი მთები მიუყვება">
+          <figcaption>ენგურის წყალსაცავი, 2013</figcaption>
+        </figure>
+        <div class="comparison-story">
+          <header class="comparison-intro">
+            <h2 id="comparison-title">რას ვეყრდნობოდით თებერვალში?</h2>
+            <p>თებერვალში დენის დაახლოებით თანაბარი წილი ჰესებზე, თბოსადგურებსა და იმპორტზე მოდიოდა. ივნისში იმპორტი 1,5 მლნ კვტსთ-მდე შემცირდა.</p>
+          </header>
+          <figure class="chart-panel" data-flourish="31225973" aria-labelledby="mix-chart-title">
+            <figcaption>
+              <h3 id="mix-chart-title" class="visually-hidden">ელექტროენერგიის წყაროები თებერვალსა და ივნისში</h3>
+              <p>გამომუშავება და იმპორტი · მლნ კვტსთ</p>
+            </figcaption>
+            <ul class="mix-legend" aria-label="წყაროების ფერები">
+              <li><span class="swatch hydro-swatch"></span>ჰესი</li>
+              <li><span class="swatch thermal-swatch"></span>თბოსადგური</li>
+              <li><span class="swatch wind-swatch"></span>ქარი</li>
+              <li><span class="swatch import-swatch"></span>იმპორტი</li>
+            </ul>
+            <div class="chart-view">
+              <div class="offline-chart mix-plot" role="img" aria-label="თებერვალსა და ივნისში ადგილობრივი გამომუშავებისა და იმპორტის შედარება. ივნისში ჯამის 98,8% ჰესებზე მოდიოდა.">
+                <div class="mix-month">
+                  <p><span>თებერვალი</span><b>1 247,6</b></p>
+                  <div class="mix-track">
+                    <i class="hydro-swatch" style="--length: 29.480%">442,2</i>
+                    <i class="thermal-swatch" style="--length: 27.445%">411,7</i>
+                    <i class="wind-swatch" style="--length: .374%"></i>
+                    <i class="import-swatch" style="--length: 25.872%">388,1</i>
+                  </div>
+                </div>
+                <div class="mix-month">
+                  <p><span>ივნისი</span><b>1 344,0</b></p>
+                  <div class="mix-track">
+                    <i class="hydro-swatch" style="--length: 88.502%">1 327,5</i>
+                    <i class="thermal-swatch" style="--length: .397%"></i>
+                    <i class="wind-swatch" style="--length: .602%"></i>
+                    <i class="import-swatch" style="--length: .098%"></i>
+                  </div>
+                </div>
+                <div class="mix-scale"><span>0</span><span>500</span><span>1 000</span><span>1 500</span></div>
+              </div>
+            </div>
+            <div class="visually-hidden"><table aria-labelledby="mix-chart-title">
+                <thead><tr><th scope="col">წყარო</th><th scope="col">თებერვალი</th><th scope="col">ივნისი</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">ჰესი</th><td>442,198</td><td>1&nbsp;327,535</td></tr>
+                  <tr><th scope="row">თბოსადგური</th><td>411,671</td><td>5,953</td></tr>
+                  <tr><th scope="row">ქარი</th><td>5,613</td><td>9,035</td></tr>
+                  <tr><th scope="row">იმპორტი</th><td>388,082</td><td>1,467</td></tr>
+                </tbody>
+              </table></div>
+          </figure>
+
+        </div>
+      </div>
+    </section>
+
+    <section class="station-chapter" id="stations" aria-labelledby="stations-title">
+      <div class="wrap">
+        <div class="station-intro">
+          <h2 id="stations-title">საიდან მოდის დენი</h2>
+          <p>რუკაზე ექვსი სადგურია. წრის ზომა აჩვენებს, რამდენი დენი გამოიმუშავა თითოეულმა 2025 წელს.</p>
+        </div>
+        <div class="station-layout">
+          <figure class="station-map">
+            <img src="assets/stations-map.svg" width="800" height="480" loading="lazy" alt="საქართველოს რუკა: ენგური და ვარდნილი დასავლეთით, ვარციხე იმერეთში, დარიალი ჩრდილოეთით, ქართლის ქარის სადგური გორთან, გარდაბანი სამხრეთ-აღმოსავლეთით">
+            <figcaption>ნიშნულები მიახლოებითია. ენგურჰესის ნიშნული კაშხალთანაა.</figcaption>
+          </figure>
+          <div>
+            <p class="station-unit">გამომუშავება · მლნ კვტსთ</p>
+            <ol class="station-key">
+              <li><span class="station-number" aria-hidden="true">1</span><span>ენგურჰესი</span><b>3 428,8</b></li>
+              <li class="thermal-station"><span class="station-number" aria-hidden="true">2</span><span>გარდაბანი 1 და 2</span><b>2 072,0</b></li>
+              <li><span class="station-number" aria-hidden="true">3</span><span>ვარციხის კასკადი</span><b>760,0</b></li>
+              <li><span class="station-number" aria-hidden="true">4</span><span>ვარდნილჰესი</span><b>660,7</b></li>
+              <li><span class="station-number" aria-hidden="true">5</span><span>დარიალჰესი</span><b>478,9</b></li>
+              <li class="wind-station"><span class="station-number" aria-hidden="true">6</span><span>ქართლის ქარის სადგური</span><b>79,4</b></li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="chapter trend wrap" id="hydro" aria-labelledby="hydro-title">
+      <div class="chapter-copy">
+        <h2 id="hydro-title">2025 წელი სრულად</h2>
+        <div class="chapter-text">
+          <p>საქართველოში 13,84 მლრდ კვტსთ დენი გამომუშავდა. თითქმის მეოთხედი ენგურჰესზე მოდიოდა.</p>
+        </div>
+      </div>
+      <figure class="annual-overview">
+        <figcaption>ადგილობრივი გამომუშავება · მლნ კვტსთ</figcaption>
+        <div class="annual-track" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        <dl class="annual-key">
+          <div><dt>ჰესი</dt><dd>10 986,6</dd></div>
+          <div><dt>თბოსადგური</dt><dd>2 767,1</dd></div>
+          <div><dt>ქარი</dt><dd>79,4</dd></div>
+          <div><dt>მზე</dt><dd>4,6</dd></div>
+        </dl>
+      </figure>
+      <figure class="chart-panel" data-flourish="31224828" data-calendar-order aria-labelledby="hydro-chart-title">
+        <figcaption>
+          <h3 id="hydro-chart-title">ჰესების გამომუშავება თვეების მიხედვით</h3>
+          <p>მლნ კვტსთ</p>
+        </figcaption>
+        <div class="chart-view">
+          <div class="offline-chart">
+            <div class="hydro-plot" role="img" aria-label="ჰესების თვიური გამომუშავება. თებერვალში 442,2 მილიონი კილოვატსაათი, ივნისში 1 327,5 მილიონი კილოვატსაათი.">
+              <div class="hydro-scale"><span>1 500</span><span>1 000</span><span>500</span><span>0</span></div>
+              <div class="hydro-gridlines"></div>
+              <div class="hydro-columns">
+                <div class="hydro-column" style="--amount: 36.813%">
+                  <i></i><span>იან</span>
+                </div>
+                <div class="hydro-column low" style="--amount: 29.480%">
+                  <b>442</b><i></i><span>თებ</span>
+                </div>
+                <div class="hydro-column" style="--amount: 55.393%">
+                  <i></i><span>მარ</span>
+                </div>
+                <div class="hydro-column" style="--amount: 77.358%">
+                  <i></i><span>აპრ</span>
+                </div>
+                <div class="hydro-column" style="--amount: 86.592%">
+                  <i></i><span>მაი</span>
+                </div>
+                <div class="hydro-column high" style="--amount: 88.502%">
+                  <b>1 328</b><i></i><span>ივნ</span>
+                </div>
+                <div class="hydro-column" style="--amount: 88.023%">
+                  <i></i><span>ივლ</span>
+                </div>
+                <div class="hydro-column" style="--amount: 62.820%">
+                  <i></i><span>აგვ</span>
+                </div>
+                <div class="hydro-column" style="--amount: 53.650%">
+                  <i></i><span>სექ</span>
+                </div>
+                <div class="hydro-column" style="--amount: 60.984%">
+                  <i></i><span>ოქტ</span>
+                </div>
+                <div class="hydro-column" style="--amount: 52.676%">
+                  <i></i><span>ნოე</span>
+                </div>
+                <div class="hydro-column" style="--amount: 40.150%">
+                  <i></i><span>დეკ</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="visually-hidden"><table aria-labelledby="hydro-chart-title">
+            <thead><tr><th scope="col">თვე</th><th scope="col">მლნ კვტსთ</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">იანვარი</th><td>552,196</td></tr><tr><th scope="row">თებერვალი</th><td>442,198</td></tr>
+              <tr><th scope="row">მარტი</th><td>830,893</td></tr><tr><th scope="row">აპრილი</th><td>1&nbsp;160,363</td></tr>
+              <tr><th scope="row">მაისი</th><td>1&nbsp;298,885</td></tr><tr><th scope="row">ივნისი</th><td>1&nbsp;327,535</td></tr>
+              <tr><th scope="row">ივლისი</th><td>1&nbsp;320,345</td></tr><tr><th scope="row">აგვისტო</th><td>942,302</td></tr>
+              <tr><th scope="row">სექტემბერი</th><td>804,746</td></tr><tr><th scope="row">ოქტომბერი</th><td>914,761</td></tr>
+              <tr><th scope="row">ნოემბერი</th><td>790,147</td></tr><tr><th scope="row">დეკემბერი</th><td>602,255</td></tr>
+            </tbody>
+          </table></div>
+      </figure>
+    </section>
+
+    <section class="trade-section" id="trade" aria-labelledby="trade-title">
+      <div class="wrap trade-layout">
+        <div class="trade-story">
+          <h2 id="trade-title">სამი თვე, როცა მეტი დენი გავიტანეთ</h2>
+          <p>მაისიდან ივლისამდე მეტი დენი გავიტანეთ, ვიდრე შემოვიტანეთ. ივნისში სხვაობამ 233,4 მლნ კვტსთ-ს მიაღწია.</p>
+          <div class="trade-totals">
+            <p id="trade-unit">2025 წლის ჯამი · მლნ კვტსთ</p>
+            <dl aria-labelledby="trade-unit">
+              <div style="--volume: 100%"><dt>იმპორტი</dt><dd>1 557,5</dd></div>
+              <div style="--volume: 32.82%"><dt>ექსპორტი</dt><dd>511,2</dd></div>
+            </dl>
+          </div>
+        </div>
+        <figure class="chart-panel" data-flourish="31226039" data-calendar-order aria-labelledby="trade-chart-title">
+            <figcaption>
+              <h3 id="trade-chart-title" class="visually-hidden">წმინდა იმპორტი თვეების მიხედვით</h3>
+              <p>იმპორტი მინუს ექსპორტი · მლნ კვტსთ</p>
+            </figcaption>
+            <div class="chart-view trade-view">
+              <div class="offline-chart balance-plot" role="img" aria-label="წმინდა იმპორტი თვეების მიხედვით. მაისიდან ივლისამდე ექსპორტი ჭარბობდა. ზუსტი რიცხვები მოცემულია ცხრილში.">
+                <div class="balance-row">
+                  <span>იან</span><div class="balance-track"><i style="--length: 41.776%"></i></div><b>+334,2</b>
+                </div>
+                <div class="balance-row">
+                  <span>თებ</span><div class="balance-track"><i style="--length: 48.501%"></i></div><b>+388,0</b>
+                </div>
+                <div class="balance-row">
+                  <span>მარ</span><div class="balance-track"><i style="--length: 30.588%"></i></div><b>+244,7</b>
+                </div>
+                <div class="balance-row">
+                  <span>აპრ</span><div class="balance-track"><i style="--length: 0.043%"></i></div><b>+0,3</b>
+                </div>
+                <div class="balance-row export">
+                  <span>მაი</span><div class="balance-track"><i style="--length: 23.458%"></i></div><b>−187,7</b>
+                </div>
+                <div class="balance-row export">
+                  <span>ივნ</span><div class="balance-track"><i style="--length: 29.177%"></i></div><b>−233,4</b>
+                </div>
+                <div class="balance-row export">
+                  <span>ივლ</span><div class="balance-track"><i style="--length: 4.855%"></i></div><b>−38,8</b>
+                </div>
+                <div class="balance-row">
+                  <span>აგვ</span><div class="balance-track"><i style="--length: 12.210%"></i></div><b>+97,7</b>
+                </div>
+                <div class="balance-row">
+                  <span>სექ</span><div class="balance-track"><i style="--length: 2.110%"></i></div><b>+16,9</b>
+                </div>
+                <div class="balance-row">
+                  <span>ოქტ</span><div class="balance-track"><i style="--length: 2.034%"></i></div><b>+16,3</b>
+                </div>
+                <div class="balance-row">
+                  <span>ნოე</span><div class="balance-track"><i style="--length: 13.889%"></i></div><b>+111,1</b>
+                </div>
+                <div class="balance-row">
+                  <span>დეკ</span><div class="balance-track"><i style="--length: 37.135%"></i></div><b>+297,1</b>
+                </div>
+                <div class="balance-row balance-axis"><span></span><div><span>−400</span><span>0</span><span>+400</span></div></div>
+              </div>
+            </div>
+            <p class="chart-key"><span><i class="key-chip imports-chip"></i> მეტი იმპორტი</span><span><i class="key-chip exports-chip"></i> მეტი ექსპორტი</span></p>
+            <div class="visually-hidden"><table aria-labelledby="trade-chart-title">
+                <thead><tr><th scope="col">თვე</th><th scope="col">წმინდა იმპორტი</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">იანვარი</th><td>+334,208</td></tr><tr><th scope="row">თებერვალი</th><td>+388,007</td></tr>
+                  <tr><th scope="row">მარტი</th><td>+244,706</td></tr><tr><th scope="row">აპრილი</th><td>+0,342</td></tr>
+                  <tr><th scope="row">მაისი</th><td>−187,667</td></tr><tr><th scope="row">ივნისი</th><td>−233,414</td></tr>
+                  <tr><th scope="row">ივლისი</th><td>−38,843</td></tr><tr><th scope="row">აგვისტო</th><td>+97,679</td></tr>
+                  <tr><th scope="row">სექტემბერი</th><td>+16,883</td></tr><tr><th scope="row">ოქტომბერი</th><td>+16,269</td></tr>
+                  <tr><th scope="row">ნოემბერი</th><td>+111,116</td></tr><tr><th scope="row">დეკემბერი</th><td>+297,082</td></tr>
+                </tbody>
+              </table></div>
+          </figure>
+      </div>
+    </section>
+
+    <section class="border-story" id="border-flow" aria-labelledby="border-title">
+      <div class="wrap border-layout">
+        <header><h2 id="border-title">როცა დენი საზღვარს კვეთს</h2><p>თებერვალში იმპორტი ჭარბობდა. ივნისში მეტი დენი გავიტანეთ, ვიდრე შემოვიტანეთ.</p></header>
+        <figure class="border-figure" data-direction="in">
+          <svg viewBox="40 30 765 426" aria-hidden="true">
+            <path class="border-land" d="M91.3,59.3 L75.5,62.2 L75.2,67.4 L71.8,71.0 L69.6,78.5 L66.1,82.7 L65.8,87.6 L73.8,89.6 L91.2,98.4 L95.1,117.4 L101.8,123.1 L106.9,119.0 L115.4,124.0 L120.2,123.5 L127.3,131.1 L134.0,129.6 L138.7,131.7 L157.6,133.4 L168.6,146.8 L174.8,144.4 L177.6,145.9 L180.5,151.6 L183.3,166.6 L188.1,173.7 L191.2,174.5 L195.9,173.0 L213.7,178.7 L220.6,184.5 L227.1,203.9 L231.5,231.8 L235.7,236.1 L239.9,249.2 L239.2,258.6 L241.6,266.7 L243.1,266.7 L241.5,267.6 L241.1,266.0 L241.3,267.5 L252.8,286.5 L255.2,309.8 L254.6,316.5 L248.8,332.1 L244.1,339.2 L241.2,340.5 L240.0,339.0 L233.3,346.6 L230.6,358.8 L233.7,359.1 L239.9,363.6 L243.4,364.3 L248.0,362.3 L247.8,365.4 L256.2,367.4 L260.2,371.8 L266.4,367.5 L269.6,361.9 L275.1,358.2 L283.4,362.6 L288.1,360.3 L295.0,361.0 L298.1,359.6 L301.0,363.1 L303.2,361.9 L309.5,362.8 L314.3,366.4 L321.8,366.6 L327.0,370.7 L331.7,369.7 L334.7,370.9 L333.9,365.8 L340.4,360.3 L340.4,353.3 L343.4,349.4 L353.7,347.2 L358.2,347.8 L362.6,350.6 L367.5,348.3 L369.0,348.8 L364.4,359.1 L364.9,362.4 L370.1,366.0 L372.8,361.4 L375.5,361.7 L375.3,364.8 L382.5,368.8 L382.6,371.3 L384.9,372.7 L388.0,379.8 L396.3,382.5 L400.5,388.0 L408.8,389.8 L408.7,392.2 L399.7,397.5 L402.4,398.6 L406.8,397.4 L411.5,407.6 L410.6,409.3 L421.4,405.1 L426.2,404.8 L434.0,408.7 L436.8,416.4 L446.8,413.2 L450.0,415.6 L459.3,414.9 L466.4,418.4 L476.1,410.9 L486.5,408.7 L489.2,410.4 L502.3,404.9 L502.8,406.8 L510.4,406.8 L512.3,398.4 L515.7,400.5 L518.4,399.6 L523.6,404.0 L526.0,403.1 L529.8,404.9 L531.1,400.7 L542.8,408.0 L547.7,405.9 L550.2,401.5 L551.6,401.7 L550.0,405.0 L551.2,406.6 L554.9,403.4 L556.5,403.4 L555.5,405.7 L556.7,406.3 L558.5,399.4 L562.2,400.4 L566.7,399.4 L566.0,401.9 L567.5,403.2 L570.8,401.6 L570.9,404.8 L573.2,402.4 L578.0,402.2 L578.0,400.9 L579.5,403.1 L587.6,404.7 L589.5,403.6 L588.5,402.2 L585.8,402.6 L580.2,399.7 L579.0,396.5 L580.5,390.8 L584.0,394.4 L589.2,394.5 L590.7,396.9 L595.8,397.0 L597.7,393.5 L605.1,389.1 L608.9,384.1 L610.6,384.7 L618.7,373.0 L621.1,373.8 L626.7,369.5 L627.8,366.5 L630.9,367.2 L633.2,365.7 L639.1,368.6 L641.9,372.3 L646.0,371.8 L649.4,368.1 L655.3,373.3 L660.4,375.2 L661.8,379.7 L669.4,379.3 L673.1,382.8 L681.4,383.2 L675.0,391.1 L679.4,396.8 L686.3,402.1 L694.4,403.4 L701.7,408.3 L714.0,406.7 L717.5,409.3 L722.3,405.8 L732.5,407.9 L736.9,406.7 L746.5,416.9 L746.6,419.0 L756.1,420.0 L757.4,424.9 L759.8,426.2 L765.9,417.9 L772.9,420.2 L776.6,418.1 L777.0,410.1 L778.6,407.1 L777.4,404.8 L779.5,400.5 L781.6,400.0 L782.8,397.1 L781.7,396.2 L785.9,393.0 L781.8,391.3 L780.6,387.7 L782.2,386.6 L776.6,383.6 L777.6,380.5 L776.5,383.2 L773.9,382.2 L776.7,380.0 L774.1,379.5 L774.6,377.6 L773.4,379.4 L772.5,377.0 L761.4,374.3 L754.2,369.2 L754.6,367.3 L752.6,368.1 L753.3,366.0 L751.0,364.4 L749.6,366.1 L750.2,364.2 L745.3,363.3 L745.0,361.1 L744.7,362.9 L742.6,361.8 L742.9,357.9 L741.4,357.6 L742.2,356.2 L739.6,356.4 L738.9,351.3 L740.5,351.7 L741.4,350.0 L743.9,351.7 L741.6,345.9 L739.7,345.6 L739.1,347.8 L737.1,347.3 L735.6,346.2 L737.0,345.5 L735.3,342.1 L735.6,344.2 L734.1,344.0 L734.3,346.0 L733.0,345.3 L732.8,347.9 L733.0,346.6 L728.8,345.0 L729.9,343.2 L727.6,343.4 L729.4,338.4 L726.1,330.8 L728.6,322.6 L733.0,324.6 L734.0,322.6 L739.6,321.8 L739.7,319.9 L749.8,311.7 L752.6,301.8 L750.3,300.6 L749.8,297.9 L745.6,299.0 L743.3,297.1 L741.3,299.5 L737.3,297.2 L735.1,291.8 L733.3,291.8 L734.5,288.4 L731.0,287.0 L724.1,290.7 L722.8,287.7 L721.3,288.1 L718.4,291.3 L714.9,283.4 L711.4,286.4 L709.6,285.4 L709.3,283.2 L705.7,282.7 L702.5,285.8 L701.0,284.1 L699.3,284.7 L699.6,281.4 L697.6,279.9 L698.6,277.5 L696.1,273.9 L691.4,272.4 L688.1,273.9 L686.1,272.4 L684.2,274.4 L682.3,270.8 L679.1,270.2 L679.8,267.7 L665.2,258.5 L666.2,252.7 L669.9,246.9 L671.7,248.2 L675.2,246.2 L677.3,247.3 L680.5,244.6 L678.7,234.4 L683.7,224.4 L682.6,217.9 L675.5,219.6 L673.0,215.3 L669.8,216.4 L664.4,214.8 L661.3,209.5 L652.8,211.7 L646.3,210.8 L644.8,209.2 L636.6,213.5 L634.9,207.3 L630.2,203.6 L630.5,201.2 L627.6,201.4 L624.7,195.3 L617.0,186.6 L609.3,186.0 L604.1,188.8 L596.5,180.6 L587.8,181.1 L585.8,189.1 L582.5,191.5 L581.8,199.8 L579.1,200.1 L575.1,196.0 L572.4,183.8 L565.8,179.6 L555.1,181.3 L552.2,178.1 L547.7,180.1 L546.5,182.5 L548.5,188.2 L537.6,184.9 L535.1,187.1 L534.2,185.6 L526.7,184.6 L519.7,190.7 L517.9,198.4 L513.5,197.6 L510.4,201.3 L505.4,199.7 L495.4,202.7 L489.3,209.9 L487.2,209.4 L486.9,207.8 L475.8,202.4 L468.5,203.9 L466.5,202.2 L466.7,199.9 L462.6,197.6 L467.3,194.3 L472.5,184.7 L472.2,181.6 L469.4,179.3 L462.0,176.7 L459.3,173.0 L455.7,173.9 L453.6,171.4 L451.2,171.3 L451.4,168.3 L446.1,163.4 L440.4,163.4 L437.2,160.2 L427.8,158.9 L421.9,160.2 L420.0,156.6 L418.2,157.7 L417.2,156.1 L406.0,153.3 L404.6,149.6 L401.4,148.7 L398.1,144.2 L395.3,144.3 L389.8,139.9 L387.7,133.9 L390.5,131.1 L385.4,127.3 L378.3,126.3 L378.8,122.7 L375.1,121.2 L373.3,122.0 L371.1,118.4 L366.4,120.1 L363.4,117.3 L359.3,117.0 L358.3,118.5 L352.0,119.6 L350.4,124.5 L344.9,120.4 L337.2,118.6 L333.6,115.4 L328.0,113.4 L326.4,107.9 L323.3,107.0 L320.6,108.9 L317.4,108.5 L315.5,112.3 L311.9,111.9 L310.6,113.7 L306.1,113.5 L305.4,111.2 L302.2,110.8 L298.4,113.1 L296.5,112.0 L293.2,113.8 L289.3,113.2 L283.9,117.1 L281.1,112.8 L274.6,114.9 L272.8,111.6 L268.7,111.1 L266.8,108.0 L264.4,109.1 L262.8,113.6 L258.1,115.0 L256.3,112.5 L250.0,109.2 L246.2,112.6 L242.5,109.8 L237.8,112.2 L230.3,105.2 L217.3,98.5 L215.8,96.0 L216.3,92.8 L214.2,91.1 L211.2,90.6 L208.5,93.9 L203.2,95.4 L201.5,92.0 L198.1,92.2 L195.5,89.0 L190.0,88.7 L188.4,85.8 L183.4,85.7 L182.4,88.4 L176.9,86.8 L172.5,81.6 L166.7,83.4 L164.5,82.1 L163.9,79.3 L160.6,77.8 L160.4,73.3 L153.6,73.5 L144.2,67.9 L139.3,66.7 L139.1,64.8 L135.9,62.6 L130.2,64.9 L125.6,69.0 L122.9,68.9 L119.1,68.1 L116.2,64.6 L106.6,63.9 L98.7,60.4 L97.1,61.6 L91.3,59.3Z"/>
+            <path class="border-arrow border-in" d="M 790,125 Q 650,105 555,205 m 40,-13 -40,13 10,-40"/>
+            <path class="border-arrow border-out" d="M 555,205 Q 650,105 790,125 m -38,-29 38,29 -45,13"/>
+          </svg>
+          <figcaption><strong class="border-month-in">თებერვალი</strong><strong class="border-month-out">ივნისი</strong><span>ისარი აჩვენებს, იმ თვეში მეტი დენი შემოვიდა თუ გავიდა. მდებარეობა პირობითია.</span></figcaption>
+        </figure>
+        <dl class="border-pair">
+          <div><dt>თებერვალი · მეტი იმპორტი</dt><dd>388,0 <small>მლნ კვტსთ</small></dd></div>
+          <div><dt>ივნისი · მეტი ექსპორტი</dt><dd>233,4 <small>მლნ კვტსთ</small></dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="closing" aria-labelledby="closing-title">
+      <div class="wrap closing-inner">
+          <h2 id="closing-title">ზამთარში დენი შემოგვაქვს</h2>
+        <div>
+          <p class="closing-value">1,05 <span>მლრდ კვტსთ</span></p>
+          <p>2025 წელს ამდენით მეტი დენი შემოვიტანეთ, ვიდრე გავიტანეთ. თებერვალში ჰესებმა ყველაზე ნაკლები დენი გამოიმუშავეს და იმპორტმა წლის მაქსიმუმს მიაღწია. ივნისში კი მეტი დენი გავიტანეთ, ვიდრე შემოვიტანეთ.</p>
+        </div>
+        <p class="closing-byline">ნატა ბუაჩიძე და ელენე ჩიტაშვილი</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="sources" id="sources">
+    <details class="wrap sources-inner">
+      <summary>წყარო და დათვლის წესი</summary>
+        <div class="sources-grid">
+          <div class="source-method">
+            <h3>გამოთვლები</h3>
+            <dl>
+              <div><dt>ჰესების წილი</dt><dd>ჰესების გამომუშავება ÷ (ადგილობრივი გამომუშავება + იმპორტი) × 100</dd></div>
+              <div><dt>წმინდა იმპორტი</dt><dd>იმპორტი − ექსპორტი</dd></div>
+            </dl>
+            <p>ტრანზიტი გამოთვლაში არ შედის.</p>
+          </div>
+          <div class="source-references">
+            <h3>მონაცემები და რუკა</h3>
+            <ul>
+              <li><a href="https://esco.ge/ka/energy-balance/by-year-1/balance-2025">ესკოს 2025 წლის ბალანსი</a> · <a href="https://esco.ge/files/data/Balance/energobalans_2025_geo.pdf">PDF</a></li>
+              <li>ენგურჰესი · <a href="https://engurhesi.ge/en/media/tagovani-kashkhali-271m-en">კაშხლის ზომები</a> · <a href="https://www.engurhesi.ge/about">გვირაბის სიგრძე</a></li>
+              <li><a href="https://www.unescap.org/sites/default/d8files/2024-12/Georgian%20power%20system%20stocktaking%20by%20Omar%20Tsereteli_Ministry%20of%20Economy%20and.pdf#page=4">სადგურების მდებარეობა</a> · <a href="https://registry.opendata.aws/terrain-tiles/">Mapzen-ის რელიეფი</a></li>
+              <li><a href="https://www.openstreetmap.org/relation/12569098">წყალსაცავის კონტური</a> · <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a></li>
+              <li>საზღვრის კონტური · <a href="https://www.geoboundaries.org/api/current/gbOpen/GEO/ADM0/">geoBoundaries, OpenStreetMap, Wambacher</a> · <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a></li>
+            </ul>
+          </div>
+        </div>
+        <dl class="source-index">
+          <div><dt>CSV</dt><dd><a href="data/01-hydropower.csv" download>ჰესები</a> · <a href="data/02-supply-mix.csv" download>ორი თვის წყაროები</a> · <a href="data/03-net-imports.csv" download>იმპორტი და ექსპორტი</a></dd></div>
+          <div><dt>Flourish</dt><dd><a href="https://public.flourish.studio/visualisation/31225973/">თებერვალი და ივნისი</a> · <a href="https://public.flourish.studio/visualisation/31224828/">ჰესები</a> · <a href="https://public.flourish.studio/visualisation/31226039/">წმინდა იმპორტი</a></dd></div>
+          <div><dt>ფოტოები</dt><dd><a href="https://commons.wikimedia.org/wiki/File:Enguri_dam.jpg">კაშხალი · David1010</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>) · <a href="https://commons.wikimedia.org/wiki/File:Inguri_dam_lake.JPG">წყალსაცავი · İ. D. Kılıçoğlu</a> (<a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>)</dd></div>
+        </dl>
+        <p class="source-disclosure">ფოტოების კადრი და ზომა შეცვლილია. საზღვრის კონტური გამარტივებულია, რელიეფზე სიმაღლე გაზრდილია.</p>
+    </details>
+  </footer>
+</body>
+</html>
